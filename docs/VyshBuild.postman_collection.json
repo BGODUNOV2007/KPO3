@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "ВышBuild · Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Укажите файл при загрузке. Скопируйте идентификаторы из ответа в переменные коллекции."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "assignment_id",
+      "value": "ДЗ-3"
+    },
+    {
+      "key": "submission_id",
+      "value": ""
+    },
+    {
+      "key": "report_id",
+      "value": ""
+    },
+    {
+      "key": "artifact_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Проверка готовности",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/ready"
+      }
+    },
+    {
+      "name": "Отправить работу",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/submissions",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "value": "Иван Иванов",
+              "type": "text"
+            },
+            {
+              "key": "assignment_id",
+              "value": "{{assignment_id}}",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Состояние сдачи",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/submissions/{{submission_id}}"
+      }
+    },
+    {
+      "name": "Повторить анализ",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/submissions/{{submission_id}}/retry"
+      }
+    },
+    {
+      "name": "Отчёт",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/reports/{{report_id}}"
+      }
+    },
+    {
+      "name": "Сводка по заданию",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/assignments/{{assignment_id}}/reports"
+      }
+    },
+    {
+      "name": "Скачать файл",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/artifacts/{{artifact_id}}/content"
+      }
+    }
+  ]
+}
